@@ -1,0 +1,6 @@
+{
+	"name": "Bun",
+	"description": "Turborepo Bun starter",
+	"template": "https://github.com/islamzaoui/turbo-bun",
+	"maintainedByCoreTeam": false
+}
