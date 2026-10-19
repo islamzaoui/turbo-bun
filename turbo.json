@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/turbo/schema.json",
+	"ui": "tui",
+	"globalDependencies": ["package.json", "bun.lock", "tsconfig*.json"],
+	"tasks": {
+		"typecheck": {
+			"dependsOn": ["^typecheck"],
+			"inputs": ["**/*.{ts,js,tsx,jsx}"]
+		}
+	}
+}
