@@ -1,26 +1,25 @@
 {
 	"name": "turbo-bun",
 	"private": true,
-	"scripts": {
-		"prepare": "husky || echo ''",
-		"typecheck": "turbo typecheck",
-		"lint": "biome check",
-		"lint:fix": "biome check --write"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.5.15",
-		"husky": "9.1.7",
-		"lint-staged": "17.6.0",
-		"turbo": "2.11.9"
-	},
 	"workspaces": {
 		"packages": [
 			"apps/*",
 			"packages/*"
-		]
+		],
+		"catalog": {
+			"bun-types": "1.4.4",
+			"typescript": "^7"
+		}
 	},
-	"packageManager": "bun@1.4.2",
-	"lint-staged": {
-		"*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
-	}
+	"scripts": {
+		"prepare": "husky || echo ''",
+		"typecheck": "turbo typecheck",
+		"lint": "bun fmt --check",
+		"lint:fix": "bun fmt"
+	},
+	"devDependencies": {
+		"husky": "9.1.7",
+		"turbo": "2.11.10"
+	},
+	"packageManager": "bun@1.4.4"
 }
