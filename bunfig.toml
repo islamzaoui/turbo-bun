@@ -10,3 +10,157 @@ semi = false
 trailingComma = "es5"
 sortImports = true
 sortPackageJson = true
+
+[lint]
+# Uses `bun check` under the hood: slower, but enables no-floating-promises,
+# no-misused-promises, await-thenable, the no-unsafe-* family, etc.
+typeAware = true
+ignorePatterns = ["**/dist/", "**/.turbo/", "**/coverage/", "**/*.gen.ts"]
+
+# React/Next/Jest/Vitest rules only join a category once the package is in
+# package.json, so this stays safe when you add frameworks later.
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+perf = "warn"
+
+[lint.rules]
+# --- Core: bugs and footguns ---
+"eqeqeq" = ["error", "smart"]
+"no-var" = "error"
+"prefer-const" = "error"
+"no-console" = ["warn", { allow = ["warn", "error"] }]
+"no-alert" = "warn"
+"no-eval" = "error"
+"no-implied-eval" = "error"
+"no-new-func" = "error"
+"no-script-url" = "error"
+"no-proto" = "error"
+"no-extend-native" = "error"
+"no-caller" = "error"
+"no-iterator" = "error"
+"no-sequences" = "error"
+"no-new-wrappers" = "error"
+"no-constructor-return" = "error"
+"no-promise-executor-return" = "error"
+"no-self-compare" = "error"
+"no-template-curly-in-string" = "warn"
+"no-unmodified-loop-condition" = "error"
+"no-unreachable-loop" = "error"
+"no-return-assign" = "error"
+"no-throw-literal" = "error"
+"prefer-promise-reject-errors" = "error"
+"radix" = "error"
+"symbol-description" = "error"
+"default-case-last" = "error"
+
+# --- Core: small, safe cleanups (all --fix-able except where noted) ---
+"curly" = ["error", "multi-line"]
+"arrow-body-style" = ["error", "as-needed"]
+"object-shorthand" = "error"
+"prefer-object-spread" = "error"
+"prefer-object-has-own" = "error"
+"prefer-exponentiation-operator" = "error"
+"no-else-return" = "error"
+"no-lonely-if" = "error"
+"no-unneeded-ternary" = "error"
+"no-useless-return" = "error"
+"no-useless-rename" = "error"
+"no-useless-computed-key" = "error"
+"no-useless-concat" = "error"
+"no-undef-init" = "error"
+"operator-assignment" = "error"
+
+# --- TypeScript ---
+"@typescript-eslint/consistent-type-imports" = [
+	"error",
+	{ prefer = "type-imports", fixStyle = "separate-type-imports" },
+]
+"@typescript-eslint/no-import-type-side-effects" = "error"
+"import/consistent-type-specifier-style" = ["error", "prefer-top-level"]
+"@typescript-eslint/ban-ts-comment" = [
+	"error",
+	{ "ts-expect-error" = "allow-with-description", "ts-ignore" = true, "ts-nocheck" = true },
+]
+"@typescript-eslint/no-inferrable-types" = "error"
+"@typescript-eslint/no-non-null-assertion" = "warn"
+"@typescript-eslint/no-confusing-non-null-assertion" = "error"
+"@typescript-eslint/no-non-null-asserted-nullish-coalescing" = "error"
+"@typescript-eslint/no-useless-empty-export" = "error"
+"@typescript-eslint/no-unnecessary-parameter-property-assignment" = "error"
+"@typescript-eslint/prefer-for-of" = "error"
+"@typescript-eslint/prefer-function-type" = "error"
+"@typescript-eslint/adjacent-overload-signatures" = "error"
+"@typescript-eslint/unified-signatures" = "error"
+"@typescript-eslint/default-param-last" = "error"
+"@typescript-eslint/no-useless-constructor" = "error"
+
+# --- TypeScript, type-aware ---
+"@typescript-eslint/switch-exhaustiveness-check" = "error"
+"@typescript-eslint/return-await" = ["error", "in-try-catch"]
+"@typescript-eslint/no-unnecessary-boolean-literal-compare" = "error"
+"@typescript-eslint/no-unnecessary-template-expression" = "error"
+"@typescript-eslint/no-unnecessary-type-arguments" = "error"
+"@typescript-eslint/no-duplicate-type-constituents" = "error"
+"@typescript-eslint/no-unnecessary-condition" = "warn"
+"@typescript-eslint/no-deprecated" = "warn"
+"@typescript-eslint/prefer-optional-chain" = "warn"
+"@typescript-eslint/prefer-nullish-coalescing" = "warn"
+
+# --- import (no import/order or sort-imports: bun fmt's sortImports owns that) ---
+"import/no-duplicates" = "error"
+"import/first" = "error"
+"import/no-self-import" = "error"
+"import/no-cycle" = "error"
+"import/no-empty-named-blocks" = "error"
+"import/no-mutable-exports" = "error"
+"import/no-useless-path-segments" = "error"
+"import/no-absolute-path" = "error"
+"import/no-named-default" = "error"
+
+# --- promise ---
+"promise/no-multiple-resolved" = "error"
+"promise/no-new-statics" = "error"
+"promise/no-return-in-finally" = "error"
+"promise/no-return-wrap" = "error"
+"promise/param-names" = "error"
+"promise/valid-params" = "error"
+
+# --- unicorn (only the low-noise, high-value ones) ---
+"unicorn/prefer-node-protocol" = "error"
+"unicorn/prefer-import-meta-properties" = "error"
+"unicorn/prefer-top-level-await" = "error"
+"unicorn/prefer-structured-clone" = "error"
+"unicorn/prefer-optional-catch-binding" = "error"
+"unicorn/prefer-number-properties" = "error"
+"unicorn/prefer-date-now" = "error"
+"unicorn/prefer-type-error" = "error"
+"unicorn/prefer-set-has" = "error"
+"unicorn/prefer-spread" = "error"
+"unicorn/prefer-array-find" = "error"
+"unicorn/prefer-array-some" = "error"
+"unicorn/prefer-array-flat" = "error"
+"unicorn/prefer-array-flat-map" = "error"
+"unicorn/prefer-includes" = "error"
+"unicorn/prefer-string-slice" = "error"
+"unicorn/prefer-string-replace-all" = "error"
+"unicorn/prefer-string-starts-ends-with" = "error"
+"unicorn/prefer-response-static-json" = "error"
+"unicorn/throw-new-error" = "error"
+"unicorn/new-for-builtins" = "error"
+"unicorn/error-message" = "error"
+"unicorn/no-instanceof-array" = "error"
+"unicorn/no-new-array" = "error"
+"unicorn/no-new-buffer" = "error"
+"unicorn/no-thenable" = "error"
+"unicorn/no-typeof-undefined" = "error"
+"unicorn/no-invalid-fetch-options" = "error"
+"unicorn/no-await-in-promise-methods" = "error"
+"unicorn/no-single-promise-in-promise-methods" = "error"
+"unicorn/no-useless-promise-resolve-reject" = "error"
+"unicorn/no-useless-spread" = "error"
+"unicorn/no-useless-fallback-in-spread" = "error"
+"unicorn/no-useless-length-check" = "error"
+"unicorn/no-useless-switch-case" = "error"
+"unicorn/no-unnecessary-await" = "error"
+"unicorn/no-abusive-eslint-disable" = "warn"
